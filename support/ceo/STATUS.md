@@ -1,14 +1,20 @@
 # PREINCARNATION: CEO Status
 
-_Updated 2026-11-24T17:04:00.670Z. Main at `8122a6f`._
+_Updated 2026-12-06T02:14:40.433Z. Main at `2f47896`._
 
-## Health of main (`8122a6f`)
+## Health of main (`2f47896`)
+
+2026-12-05 QQ-VGEF nightly snapshot. Main tip:
+`2f478965b8cd771dee6a15ebd30477bc8d1f1e2a`, the STATUS rewrite
+post-#145. No new main commits since 2026-11-24.
 
 | Gate | Result |
 |---|---|
 | SAVE_VERSION | 9 |
-| Vision | Marble Vein is the only plot. One person. Death is fourteen winters. 320×240. No accounts. No live geo or weather. |
-| Density path | Not mounted. See ops/DENSITY.md. That call is James's. |
+| Vision | Intact: Marble Vein is the sole plot. One person. Death is exactly fourteen winters. No party, romance, or core crafting. 320×240 Canvas. localStorage only; no accounts, live geo, or weather tax. |
+| Density path | Not mounted. See ops/DENSITY.md (james-human). That call is James's. |
+| Support packs | Isolated beside the live walk; no vision drift in merged work. |
+| Validation baseline | Typecheck, build, and game tests were reported green overall (`test:game` ~542+). The latest main CI run available passed at `8122a6f`; draft PR checks are unstable/pending and recent runs require approval. Known PWA-plugin platform failures remain separate. No fresh suite run for this docs-only snapshot. |
 
 ## Still true
 
@@ -23,4 +29,73 @@ _Updated 2026-11-24T17:04:00.670Z. Main at `8122a6f`._
 
 Player-facing pulls that still conflict with main are not in this tip. Status-only pulls do not change the walk.
 
-This file is rewritten by `node scripts/write-ceo-status.mjs`. A merge to main runs the same script. If this SHA is not the tip, the script has not run since the last merge.
+### Open PRs
+
+| PR | Scope | Disposition |
+|---|---|---|
+| #146 | Pure docs: STATUS expansion; vision-aligned | Draft; held for draft status and unstable/pending CI |
+| #147 | Pure docs: STATUS expansion; vision-aligned | Draft; held for draft status and unstable/pending CI |
+| #148 | Pure docs: STATUS expansion; vision-aligned | Draft; held for draft status and unstable/pending CI |
+| #149 | Pure docs: STATUS expansion; vision-aligned | Draft; held for draft status and unstable/pending CI |
+| #150 | Pure docs: STATUS expansion; vision-aligned | Draft; held for draft status and unstable/pending CI |
+
+No merges. Recommend marking the freshest STATUS expansion ready and merging
+only after CI is green, or closing duplicate drafts. This snapshot does not
+authorize or perform a merge.
+
+### Open issues
+
+- #142 — bot-ready: `package.json` has six duplicate `"test"` keys.
+  Last wins: the effective `test` is `npm run test:game`, whose globs omit
+  the quarry-creek `.js` tests, including from `npm test` and `test:all`.
+- #71 — outdated; recommend closing.
+- James-human decisions remain open: #138 (engine), #134–#137 (ratification),
+  #133 (kitchen), #70 (winters/geo), #69 (location), #68 (names), #67 (loop),
+  #66 (carries), #65 (art), #64 (modes), #63 (food), and #62 (crafting).
+  These are decision gates, not permission to add live systems.
+
+## QQ-VGEF estimate
+
+Estimated band: **86–90%**, not a formal measured certification. The weighted
+point estimates below give ~87%; validation claims describe the prior
+baseline, not new test results from this snapshot.
+
+| Dimension | Weight | Estimate | Evidence and remaining gap |
+|---|---|---|---|
+| Primary Core | 50% | ~90% | Strong gameplay feel: hitstop, ground steps, per-enemy hit notes, diagonal lunges, sip clink, and first-return stone. Narrative pacing is locked to exactly fourteen winters and selective bonds (lantern). Progression preserves the skill cap and no enemy HP scaling; the Marble Vein tell retains its lantern gate. Gap: a formal feel/latency probe harness. |
+| Secondary | 20% | ~75% | Prior comfort/a11y settings, including `pictureScale`, exist; UI chrome is clean. Gap: no formal accessibility checklist or audit. |
+| Structural Integrity | 20% | ~91% | Typecheck/build/tests green overall on the reported baseline (`test:game` ~542+); prior main CI success does not imply green checks on the draft PRs. Gaps: #142 duplicate scripts and dead quarry test coverage, plus known PWA-plugin platform failures. |
+| Innovation | 10% | ~88% | Reincarnation and the sole Marble Vein are strongly enforced through `theme.ts`: no second plot, Heart choices removed, density unmounted. Gaps: James's density call and other james-human design decisions. |
+
+### Gaps to 95%+
+
+- #142 script cleanup and restoration of quarry-creek test coverage.
+- Formal feel/latency probe harness.
+- Accessibility checklist and audit.
+- Audio coherence ledger.
+- James's density call and outstanding design decisions.
+
+## Prioritized next actions
+
+1. Resolve STATUS drafts #146–#150: mark the freshest ready and merge after
+   green CI, or close duplicates.
+2. Take bot-ready #142: collapse duplicate `package.json` test keys and restore
+   intended coverage in a separate code PR.
+3. Propose a new bot-ready issue for the feel/latency probe harness.
+4. Establish the a11y checklist.
+5. Establish the audio coherence ledger.
+6. Request James-human triage of density and the open decision issues above.
+
+## Durable facts
+
+- Bifrost #144 landed; CEO automations are active.
+- The auto-rewrite resets expanded audits to the minimal status.
+- `package.json` is last-wins: effective `"test"` = `npm run test:game`.
+- SAVE_VERSION is 9; the vision checklist holds on all merged work.
+- Support packs remain isolated, and density remains unmounted pending James.
+
+This file is rewritten by `node scripts/write-ceo-status.mjs`. A merge to main
+runs the same script and resets expansions to its minimal template. The SHA
+above identifies the main tip audited here, not this documentation branch's
+commit. Preserve this dated expansion in PR history; do not change live files
+or the rewrite script as part of this snapshot.
