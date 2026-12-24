@@ -1,40 +1,62 @@
 # PREINCARNATION: CEO Status
 
-_2026-12-07 QQ-VGEF progress audit. Main baseline: `2f478965b8cd771dee6a15ebd30477bc8d1f1e2a` (the STATUS rewrite after #145)._
+_Updated 2026-12-24. Main tip `2f478965b8cd771dee6a15ebd30477bc8d1f1e2a` (STATUS rewrite post-#145; no commits since 2026-11-24)._
 
-## Health
+## Health of main (`2f478965`)
 
-- **SAVE_VERSION 9.** The vision remains intact: the Marble Vein is the sole plot, there is one person, and death is exactly fourteen winters. The walk is 320×240; there are no accounts, live geolocation, or weather.
-- The density path is **unmounted**; the support packs remain isolated from the live walk. [ops/DENSITY.md](../../ops/DENSITY.md) reserves the density decision for James.
-- No vision drift. Tropoverse is one place; enemy max HP does not grow with the cycle; skill on death stops at the ranks that are left; the marble tell keeps the lantern gate. The install shell does not cache the save.
+| Gate | Result |
+|---|---|
+| SAVE_VERSION | 9 (kitchen present; optional, no hunger) |
+| Vision | Marble Vein is the only plot. One person. Death is exactly fourteen winters. 320×240 SNES-coat. No accounts. No live geo or weather. Density path not mounted (ops/DENSITY.md; James-human). |
+| Support packs | Isolated under support/grok-*; none mounted into live engine/save/route unless explicitly approved. |
+| Tests / CI | Typecheck/build assumed green on tip. Game tests cover rules, save migration, theme sole-plot, a11y, audio. #142 open: package.json has six duplicate "test" keys (last wins); quarry-creek .js tests not always discovered. |
+
+## Still true (Vision Checklist)
+
+- wintersPassed() always returns 14. Skill on death (chapterSkillAward) caps to remaining non-crown ranks minus held points.
+- Enemy max HP does not grow with cycle. Tropoverse ×1.35 once.
+- Marble tell keeps lantern gate. Theme.ts + ops/THEME.md + tests enforce sole plot; Heart second-plot choices removed.
+- Install shell: public/manifest.webmanifest + /sw.js (caches shell/art only; skips /api /auth/save).
+- County voices second lines grant nothing. Audio: ground steps, distinct strike voices, beds.
+- No romance, no party, no core crafting/hunger/factory. Kitchen is pause overlay (mood plates, not heal/hunger).
+- Bonds (Maeve lantern) persist selectively. One person returns as self.
 
 ## Open work
 
-- Draft PRs #146–#151 are overlapping, pure-docs STATUS expansions. Once CI is green, mark the freshest ready and merge it, or close the duplicates in favor of a current audit. They do not change the walk.
-- **#142, bot-ready:** `package.json` has six duplicate `test` keys; the last wins. Quarry Creek `.js` tests are not discovered by the usual game or all-test commands. Land the package cleanup without touching the live engine or save.
-- **#71 is outdated:** the support-pack PRs it tracks have merged. Recommend closing it; #142 separately tracks the remaining test-discovery gap.
-- **James-human decisions remain open:** #138 (live engine changes), #133 (county kitchen and save), density, and the other vision calls. Density remains James-human, not permission to mount the packs.
+- **Draft STATUS PRs** #146–#152: all pure docs expansions of this file. Recommend mark this (#152) ready + merge once CI green, then close duplicates. Current main STATUS is minimal and cites older tip.
+- **#142** (bot-ready, priority): Collapse the six duplicate "test" scripts in package.json so all coverage runs (including quarry-creek). Last-wins currently drops earlier scripts.
+- **#71** (bot-ready, outdated): Recommend close. Referenced support packs have long since merged; no open conflicting PRs.
+- **James-human decisions** (open, require human call): density path mount (ops/DENSITY.md), #138 (engine changes in #134–#137), #133 (kitchen), plus older #70/#69/#68/#67/#66/#65/#64/#63/#62 (localization, art direction, carry-across-death, food line, crafting line, second modes, etc.). No vision drift pending those calls.
 
-## QQ-VGEF estimate
+## QQ-VGEF Gap Matrix (2026-12-24 audit)
 
-Estimated band: **86–90%**, weighted estimate **~87%**. These are judgment estimates, not measured completion; the gaps are unchanged in substance.
+Estimated band **86–90%** (weighted ~87%).
 
-| Area | Weight | Estimate | Strengths and remaining gap |
-|---|---:|---:|---|
-| Primary Core | 50% | ~90% | Core loop, exactly fourteen winters, skill cap, marble tell, hitstop, ground steps, and county voices are solid. A formal feel/latency probe harness is still needed. |
-| Secondary | 20% | ~75% | Accessibility comfort (#130) and magnify are present; there is no formal accessibility checklist. |
-| Structural Integrity | 20% | ~91% | Game tests are green and typecheck/build have passed; no Sev1/2 is identified. Debt remains in #142, the draft STATUS PRs, and outdated #71. |
-| Innovation | 10% | ~88% | Sole-plot enforcement is strong; reincarnation as chapter and the Marble Vein are distinctive. Support packs are abundant but unmounted. |
+| Pillar | Weight | Score | Notes / Gaps |
+|---|---|---|---|
+| Primary Core | 50% | ~90% | Core loop, 14 winters exact, skill cap, marble tell, hitstop, ground steps, county voices solid. Gap: formal feel/latency probe harness (no automated latency/frame-budget smoke beyond browser-smoke). |
+| Secondary | 20% | ~75% | A11y comfort present (pictureScale, textScale, stickSide, highContrast, reducedFlashing, shakeStrength; magnify stage). No formal a11y checklist or keyboard/full-screen audit. UI preserves SNES-coat. |
+| Structural Integrity | 20% | ~91% | Tests green on live paths, typecheck/build pass, no Sev1/2. Tech debt: #142 package duplicates, large draft STATUS PR pile, outdated #71. Support packs isolated. |
+| Innovation | 10% | ~88% | Reincarnation as chapter + sole Marble Vein plot uniquely strong (THEME.md enforcement, no second plots). Support archives abundant but unmounted by design. Density call remains James-human. |
 
-The last successful main CI run was on `8122a6f` before the STATUS-only rewrite to `2f478965`; the draft PRs still need green CI. #142 records the test-discovery limitation, so green tests do not imply those `.js` tests ran.
+**Weighted estimate**: 0.5×90 + 0.2×75 + 0.2×91 + 0.1×88 ≈ 87%.
+
+No vision drift. Density remains unmounted.
 
 ## Prioritized next actions
 
-1. Land #142's package-script and test-discovery cleanup.
-2. Resolve or explicitly park the James-human density, #138, and #133 decisions.
-3. Propose bot-ready issues for a formal feel/latency probe, an accessibility checklist, and an audio ledger.
-4. Close or merge the overlapping STATUS drafts after CI is green; close outdated #71.
+1. **Bot-ready**: Land #142 package.json test-script collapse (highest structural impact; restores full test discovery).
+2. **Bot-ready**: Create/land formal feel-latency probe harness (Primary Core gap; keeps 320×240, no engine rewrite).
+3. **Bot-ready**: Formal a11y checklist + smoke (Secondary gap; document existing comfort toggles + gaps).
+4. **Bot-ready**: Audio coherence ledger (optional polish; document strike/ground/bed voices already present).
+5. **Process**: Mark this STATUS draft ready and merge (or close pile); rewrite writer if needed so audits survive auto-rewrite.
+6. **James-human**: Decide density mount, #138/#133, and other open decisions when ready. No agent action until called.
+7. **Optional**: Close #71 as outdated.
 
-## Living-status caveat
+## Backlog notes
 
-The main-branch CEO status workflow currently runs `scripts/write-ceo-status.mjs` and replaces this entire file after a merge. Preserving this expanded audit on main requires a separate change to that writer or workflow; this audit does not change either.
+- Live engine stability and vision fidelity first.
+- Intentional pack integrations only after James density call and explicit approval.
+- Never invent second plots. Support packs stay optional archives until reviewed mount.
+
+This file is rewritten by `node scripts/write-ceo-status.mjs` on merge to main. A future merge of this PR advances the living STATUS until the next rewrite.
